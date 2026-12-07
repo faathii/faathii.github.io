@@ -1,0 +1,35 @@
+:root {
+  /* Paleta Estudio Cálido Nocturno/Atardecer (grafito cálido + nogal + luz ámbar/naranja) */
+  --bg-canvas: #13110f;
+  --bg-surface: #1b1714;
+  --bg-elevated: rgba(27, 23, 20, 0.78);
+  --bg-elevated-solid: #211c18;
+
+  --text-primary: #f7f3ed;
+  --text-secondary: #c2b8ac;
+  --text-muted: #8c8175;
+
+  --accent: #f59e0b;
+  --accent-strong: #ea580c;
+  --accent-soft: rgba(245, 158, 11, 0.16);
+  --accent-glow: rgba(245, 158, 11, 0.36);
+
+  --border-subtle: rgba(247, 243, 237, 0.09);
+  --border-strong: rgba(247, 243, 237, 0.18);
+
+  /* Tipografía */
+  --font-display: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Escala & Layout fluidos para pantallas estándar, Full HD y ultrawide */
+  --container-max: min(1600px, 92vw);
+  --stage-max: min(1760px, 94vw);
+  --header-height: 62px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  /* Curvas */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}

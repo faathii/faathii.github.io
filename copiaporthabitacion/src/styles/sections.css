@@ -1,0 +1,773 @@
+/* ============================================================================
+   ESCENAS INTEGRADAS EN EL SCROLL: Navegación, Blog, Trayectoria y Contacto
+   Fluidos hasta pantallas grandes (--stage-max) e integrados en el fondo #07080b
+   ============================================================================ */
+
+/* Navegación minimalista en la cabecera */
+.site-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.site-nav a {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.is-active {
+  color: var(--accent);
+}
+
+/* Botones reutilizables */
+.btn-subtle,
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: all 0.2s ease;
+}
+
+.btn-subtle {
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+}
+
+.btn-subtle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+  color: #13110f;
+  font-weight: 600;
+}
+
+.btn-accent:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* ============================================================================
+   CAPA DE PANELES A PANTALLA COMPLETA (Escenas 5, 6 y 7 dentro del viewport)
+   ============================================================================ */
+
+.stage-panels-layer {
+  position: absolute;
+  inset: var(--header-height) 0 0 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.stage-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 2.2vh, 28px) clamp(24px, 4vw, 64px);
+  padding-right: clamp(92px, 7.5vw, 140px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: transform, opacity, filter;
+}
+
+.stage-panel.is-active {
+  pointer-events: auto;
+}
+
+.stage-panel__inner {
+  width: 100%;
+  max-width: var(--stage-max);
+  max-height: calc(100svh - var(--header-height) - 24px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(249, 115, 22, 0.35) transparent;
+  padding-right: 4px;
+}
+
+.stage-panel__head {
+  max-width: 780px;
+  margin-bottom: clamp(18px, 2.8vh, 32px);
+}
+
+.stage-panel__head--compact {
+  margin-bottom: clamp(14px, 2vh, 22px);
+}
+
+.stage-panel__title {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.8vw, 2.55rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: var(--text-primary);
+  text-shadow: 0 2px 18px rgba(7, 8, 11, 0.9);
+}
+
+.stage-panel__subtitle {
+  margin-top: 8px;
+  font-size: clamp(0.86rem, 1.05vw, 0.98rem);
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* ============================================================================
+   ESCENA 5 · BLOG & WRITE-UPS TÉCNICOS (integrado limpio)
+   ============================================================================ */
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 28px);
+}
+
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 0 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: transparent;
+  text-align: left;
+  transition: border-color 0.25s ease, transform 0.25s var(--ease-out-expo);
+}
+
+.blog-card:hover {
+  border-top-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.blog-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.blog-card__tag {
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+.blog-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 1.4vw, 1.32rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.blog-card__excerpt {
+  font-size: clamp(0.85rem, 0.98vw, 0.94rem);
+  color: var(--text-secondary);
+  line-height: 1.58;
+  flex: 1;
+}
+
+.blog-card__cta {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+/* ============================================================================
+   ESCENA 6 · TRAYECTORIA, CERTIFICACIONES CISCO & STACK (sin cuadros y 100 % en pantalla)
+   ============================================================================ */
+
+#scene-track::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 55% 48%, rgba(16, 13, 11, 0.72) 0%, rgba(16, 13, 11, 0.86) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#scene-track .stage-panel__inner {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+  max-height: none;
+  text-shadow: 0 2px 16px rgba(13, 11, 9, 0.95);
+}
+
+#scene-track .stage-panel__head--compact {
+  margin-bottom: clamp(10px, 1.8vh, 20px);
+}
+
+#scene-track .stage-panel__title {
+  font-size: clamp(1.38rem, 2.3vw, 2.15rem);
+}
+
+.track-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.62fr);
+  gap: clamp(18px, 3vw, 44px);
+  align-items: start;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+.profile-card__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-portrait {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(245, 158, 11, 0.78);
+  flex-shrink: 0;
+}
+
+.profile-card__name {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--text-primary);
+}
+
+.profile-card__role {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+}
+
+.profile-card__bio {
+  font-size: clamp(0.8rem, 0.94vw, 0.88rem);
+  color: #e4dcd2;
+  line-height: 1.48;
+}
+
+.certs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(247, 243, 237, 0.14);
+}
+
+.cert-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cert-item__badge {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.cert-item__title {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cert-item__issuer {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #c4bab0;
+}
+
+.track-right {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.8vh, 20px);
+  padding: 0;
+  border: none;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+.timeline-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.5vh, 16px) clamp(16px, 2.2vw, 28px);
+}
+
+.timeline-item {
+  padding: 4px 0 4px 13px;
+  border-left: 2px solid var(--accent);
+}
+
+.timeline-item__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.timeline-item__role {
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 1.06vw, 1.02rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.timeline-item__period {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.timeline-item__org {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #c8beb3;
+}
+
+.timeline-item__summary {
+  margin-top: 4px;
+  font-size: clamp(0.78rem, 0.9vw, 0.86rem);
+  color: #e6dfd5;
+  line-height: 1.44;
+}
+
+.stack-grid {
+  padding-top: clamp(10px, 1.5vh, 16px);
+  border-top: 1px solid rgba(247, 243, 237, 0.14);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 18px;
+}
+
+.stack-card h3 {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+.stack-card__inline {
+  font-size: clamp(0.75rem, 0.85vw, 0.82rem);
+  line-height: 1.48;
+  color: #e6dfd5;
+}
+
+/* ============================================================================
+   ESCENA 7 · CONTACTO PROFESIONAL, DESCARGAS & PIE INTEGRADO
+   ============================================================================ */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.92fr) minmax(0, 1.25fr);
+  gap: clamp(18px, 3vw, 36px);
+  align-items: start;
+}
+
+.contact-panel,
+.contact-form {
+  padding: 22px 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(24, 20, 17, 0.78);
+  backdrop-filter: blur(14px);
+}
+
+.contact-panel__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.contact-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--accent);
+}
+
+.availability-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #34d399;
+}
+
+.availability-pill::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.55);
+}
+
+.contact-rows {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-row {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.contact-row__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.contact-row__value {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.copy-btn {
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.copy-btn:hover,
+.copy-btn.is-copied {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.contact-downloads {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.contact-socials {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 11px;
+}
+
+.form-field label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: rgba(16, 14, 12, 0.88);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.88rem;
+  transition: border-color 0.2s ease;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 92px;
+}
+
+.form-status {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: rgba(52, 211, 153, 0.08);
+  color: #a7f3d0;
+  font-size: 0.82rem;
+}
+
+.form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.form-hint {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+.stage-inline-footer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* ============================================================================
+   MODAL LECTOR DE ARTÍCULOS DEL BLOG
+   ============================================================================ */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(4, 5, 8, 0.88);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 32px);
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.lightbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-close {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-primary);
+}
+
+.modal-close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.article-dialog {
+  width: min(740px, 100%);
+  max-height: 88svh;
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: #1a1613;
+  padding: clamp(22px, 4vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.article-dialog__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.article-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.72;
+}
+
+.article-code {
+  margin: 4px 0 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: #06070a;
+  overflow: hidden;
+}
+
+.article-code__bar {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+}
+
+.article-code pre {
+  margin: 0;
+  padding: 14px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #e2e8f0;
+}
+
+/* ============================================================================
+   RESPONSIVE PANELES DENTRO DEL ESCENARIO
+   ============================================================================ */
+
+@media (max-width: 1080px) {
+  .site-nav {
+    display: none;
+  }
+
+  .stage-panel {
+    padding: 14px 18px 66px;
+    align-items: flex-start;
+  }
+
+  .stage-panel__inner {
+    max-height: calc(100svh - var(--header-height) - 76px);
+  }
+
+  .blog-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .track-layout,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-list {
+    grid-template-columns: 1fr;
+  }
+
+  .stack-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .form-grid,
+  .contact-downloads,
+  .contact-socials,
+  .stack-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ACCESIBILIDAD: en prefers-reduced-motion se muestran todos los paneles en flujo normal */
+@media (prefers-reduced-motion: reduce) {
+  .stage-panels-layer {
+    position: relative;
+    inset: auto;
+    pointer-events: auto;
+    order: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    margin-top: 24px;
+  }
+
+  .stage-panel {
+    position: relative;
+    inset: auto;
+    padding: 0;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    pointer-events: auto;
+  }
+
+  .stage-panel__inner {
+    max-height: none;
+    overflow: visible;
+  }
+}
